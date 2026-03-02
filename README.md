@@ -1,10 +1,10 @@
 # Dragon Computer CLI utilities for Linux
-These are a set of PC desktop utilities to use with Dragon Computer CAS and VDK images. The utilities provide listing as well as content reading and writing into the CAS and VDK images. The functionality is split into separate executable, which allows combining them with other common command line tools using redirection and pipes.
+These are a set of PC desktop utilities to use with Dragon Computer CAS and VDK images. The utilities provide listing as well as content extraction from CAS and VDK images. The functionality is split into separate executable, which allows combining them with other common command line tools using redirection and pipes.
 
 ## Utilities
 ```drext -l|-f <name>  -c|-d  [-e]```
-Extract a listing or a specifc file given by <name> from a CAS or VDK disk image file.
-The name string should be padded with spaces to 8 characters long.
+Extract a listing or a specific file ```<name>``` from a CAS or VDK disk image file.
+For a CAS file, the name string should be padded with spaces to 8 characters long and specified between quotation marks.
 the optional -e switch can be used to display CAS file errors.
 The utility reads ```stdin``` and outputs the result to ```stdout``` with errors output to ```stderr```.
 
@@ -14,12 +14,10 @@ The utility reads ```stdin``` and outputs to ```stdout``` with errors to ```stde
 
 ## Usage examples
 Extract a BASIC program called TEST from a CAS file, detokenize into ASCII, and save to local text file:
-```cat tape1.cas | drext -f "TEXT" -c | drdtok > my-prog.bas```
+```cat tape1.cas | drext -f "TEXT    " -c | drdtok > my-prog.bas```
 
 List files on a VDK diskette image:
 ```cat files1.vdk | drext -l -d```
-
-The repository contains sample shell scripts that implement common activities using the above utility programs.
 
 ## List output sample
 ```
@@ -36,11 +34,11 @@ CAS NAME     EXT     $0000 $0000 00000
                  BAS
 ```
 
-F1 - Source: CAS or VDK file
-F2 - File name
-F3 - File extension
-F4 - File type
-F5 - Load address
-F6 - Exec address
-F7 - File length in bytes
-F8 - Errors or information
+- F1 - Source: CAS or VDK file
+- F2 - File name
+- F3 - File extension
+- F4 - File type
+- F5 - Load address
+- F6 - Exec address
+- F7 - File length in bytes
+- F8 - Errors or information

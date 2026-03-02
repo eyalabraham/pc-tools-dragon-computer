@@ -231,7 +231,7 @@ int cas_extract(FILE *cas_file, const char *file_name, int show_errors)
     {
         if ( !cas_verify_checksum(data, block_length, block_type, checksum) )
         {
-            /* checksum error handling */
+            /* TODO: checksum error handling */
         }
 
         block_count++;
